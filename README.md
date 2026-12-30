@@ -7,14 +7,14 @@ DataNexus collects images, filters and deduplicates candidates, prepares dataset
 The server uses versioned Docker images for application code and retains its existing database and media storage. The main deployment folder is:
 
 ```text
-/mnt/stroage_1/projects/unified_platform/
+<deployment-root>/
 ├── docker-compose.yml
 ├── .env
 └── releases/
-    └── 20261224T123837Z/
+    └── <release-id>/
         ├── release.json
         ├── reviewed-server-source.tar.gz
-        ├── server-upgrade-2026-12-24.md
+        ├── server-upgrade-notes.md
         └── production-plan-v3/
             ├── release.compose.json
             ├── rollback.compose.json
@@ -25,14 +25,14 @@ The root `docker-compose.yml` includes the private release configuration using a
 
 | Component | Production value |
 | --- | --- |
-| Server | `192.168.1.26` |
-| Backend, API and worker image | `datanexus-api:20261224T123837Z` |
-| Frontend/gateway image | `datanexus-web:20261224T123837Z` |
-| Web interface | `http://192.168.1.26:8082/` |
-| API documentation | `http://192.168.1.26:8082/api/docs` |
-| Health endpoint | `http://192.168.1.26:8082/health` |
-| Desktop client server URL | `http://192.168.1.26:8083` |
-| Additional gateway listener | `http://192.168.1.26:8084/` |
+| Server | `<server-host>` |
+| Backend, API and worker image | `datanexus-api:<release-tag>` |
+| Frontend/gateway image | `datanexus-web:<release-tag>` |
+| Web interface | `http://<server-host>:8082/` |
+| API documentation | `http://<server-host>:8082/api/docs` |
+| Health endpoint | `http://<server-host>:8082/health` |
+| Desktop client server URL | `http://<server-host>:8083` |
+| Additional gateway listener | `http://<server-host>:8084/` |
 | API container port | `8000` |
 | PostgreSQL / Redis host ports | `5436` / `6378` |
 | Flower host port | `5555` |
@@ -97,13 +97,13 @@ The development repository's [local-app guide](local-app/README.md) covers works
 Run these commands on the server:
 
 ```bash
-cd /mnt/stroage_1/projects/unified_platform
+cd <deployment-root>
 
 docker compose --profile '*' ps
 docker compose --profile '*' logs --tail 100 api worker-nas worker-batch
 docker compose --profile '*' logs --tail 100 worker-io worker-orchestration worker-gpu
 docker compose --profile '*' logs --tail 100 sync-worker worker-reporting
-curl -fsS http://127.0.0.1:8082/health
+curl -fsS http://localhost:8082/health
 ```
 
 | Service | Responsibility |
@@ -130,7 +130,7 @@ Do not use a source-development startup script as the production update procedur
 6. Drain application writes and active tasks, capture a final database/state backup, and apply reviewed migrations explicitly.
 7. Replace application containers while keeping PostgreSQL, Redis, and existing data storage in place. Check readiness, data counts, assignments, file readability, and job activity before declaring the upgrade complete.
 
-For this server, the agreed backup scope is **PostgreSQL, Redis state, and configuration/source only**. No NAS image/annotation JSON or work-media backup archives are retained. Existing NAS files remain in place. Backups stay outside the project at `/mnt/stroage_1/backups/`.
+For this server, the agreed backup scope is **PostgreSQL, Redis state, and configuration/source only**. No NAS image/annotation JSON or work-media backup archives are retained. Existing NAS files remain in place. Backups stay outside the project at `<backup-root>/`.
 
 Keep previous images and the private rollback configuration. Code rollback and database restoration are separate operations: restoring an older dump after new submissions would discard newer work. Do not automatically downgrade the database.
 
