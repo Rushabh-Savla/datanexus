@@ -1,0 +1,26 @@
+flowchart LR
+    State[(PostgreSQL paths and states)]
+    Cache[(Redis RAM leases and coordination)]
+    Source[(Source ZIP archives and images)]
+    Download["NVMe SSD: work_root shared cache and downloads"]
+    Filter["Candidate windows: RAM filtering"]
+    Stage["RAM tmpfs: accepted images and manifests"]
+    NAS[(NAS project assets and versions)]
+    Dataset["Server data volume"]
+    Work["Server work volume and controller cache"]
+    Client["Workstation current, state and backups"]
+    Ingest["Ingest and NAS writer"]
+    Sync["API and sync worker"]
+    Source --> Download --> Filter --> Stage
+    Download -->|Restore staging on retry| Stage
+    Filter <--> Cache
+    Stage --> Ingest
+    Ingest -->|Verified transfer then staging cleanup| NAS
+    Ingest -->|Local-backed workflow| Dataset
+    Ingest --> State
+    NAS --> Sync
+    Dataset --> Sync
+    Sync <--> Work
+    Sync <--> State
+    Sync -->|Download media| Client
+    Client -->|Submit JSON| Sync

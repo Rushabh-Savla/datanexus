@@ -1,0 +1,95 @@
+# Reuse the existing project, environment and persistent volumes; replace code mounts.
+x-progress-volumes: &progress-volumes
+  - ${DATANEXUS_FIXED_ROOT}/backend/app:/app/app
+  - ${DATANEXUS_FIXED_ROOT}/backend/alembic:/app/alembic
+  - ${ANNOTATOR_FIXED_ROOT}:/app/local-app:ro
+services:
+  api:
+    environment:
+      DVC_NAS_ROOT: nas_data/ai_data_collection/.datanexus_dvc
+    image: datanexus-api:20261229T140818Z-nas-dvc
+    mem_limit: 768m
+    volumes: *progress-volumes
+    # A failed migration must prevent startup. Do not recreate/reset existing users.
+    command:
+      - /bin/sh
+      - -ec
+      - /app/.venv/bin/python -m alembic upgrade head; exec /app/.venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 18000
+  worker-io:
+    image: datanexus-api:20261229T115711Z-curation
+    mem_limit: 4g
+    volumes: *progress-volumes
+  worker-batch:
+    image: datanexus-api:20261229T115711Z-curation
+    mem_limit: 1536m
+    volumes: *progress-volumes
+  worker-gpu:
+    image: datanexus-api:20261229T115711Z-curation
+    volumes: *progress-volumes
+  sync-worker:
+    image: datanexus-api:20261229T115711Z-curation
+    volumes: *progress-volumes
+  beat:
+    image: datanexus-api:20261229T115711Z-curation
+    mem_limit: 256m
+    volumes:
+      - ${DATANEXUS_FIXED_ROOT}/backend/app:/app/app
+      - ${DATANEXUS_FIXED_ROOT}/backend/alembic:/app/alembic
+  worker-reporting:
+    image: datanexus-api:20261229T115711Z-curation
+    volumes:
+      - ${DATANEXUS_FIXED_ROOT}/backend/app:/app/app
+  flower:
+    image: datanexus-api:20261229T115711Z-curation
+    mem_limit: 384m
+    volumes:
+      - ${DATANEXUS_FIXED_ROOT}/backend/app:/app/app
+  nginx:
+    volumes:
+      - ${DATANEXUS_FIXED_ROOT}/frontend/dist:/usr/share/nginx/html:ro
+
+  # NAS delivery must remain available while both ingestion slots await downloads.
+  worker-nas:
+    image: datanexus-api:20261229T115711Z-curation
+    extends:
+      file: ${DATANEXUS_CONFIG_ROOT:-/home/easemyai/Documents/datanexus}/docker-compose.yml
+      service: worker-io
+    volumes: *progress-volumes
+    container_name: unified_worker_nas
+    command:
+      - uv
+      - run
+      - --no-sync
+      - celery
+      - -A
+      - app.workers.celery_app
+      - worker
+      - -Q
+      - nas_transfer,standardize
+      - -c
+      - "1"
+      - --hostname=nas@%h
+      - --max-tasks-per-child=25
+      - -l
+      - info
+
+  redis:
+    mem_limit: 512m
+
+  db:
+    mem_limit: 640m
+
+  worker-versioning:
+    environment:
+      DVC_NAS_ROOT: nas_data/ai_data_collection/.datanexus_dvc
+    extends:
+      file: ${DATANEXUS_CONFIG_ROOT:-/home/easemyai/Documents/datanexus}/docker-compose.yml
+      service: api
+    image: datanexus-api:20261229T140818Z-nas-dvc
+    container_name: unified_worker_versioning
+    volumes: *progress-volumes
+    mem_limit: 2g
+    cpus: 1.0
+    command: ["/app/.venv/bin/python", "-m", "celery", "-A", "app.workers.celery_app", "worker", "-Q", "versioning", "-c", "1", "--hostname=versioning@%h", "--max-tasks-per-child=5", "-l", "info"]
+    healthcheck:
+      disable: true

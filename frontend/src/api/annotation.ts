@@ -1,0 +1,741 @@
+import { apiFetch } from './client'
+import { getApiKey } from '@/lib/apiKey'
+
+export interface Dataset {
+  id: number
+  name: string
+  title?: string
+  description?: string
+  remote_name: string
+  remote_path: string
+  catalog_state: string
+  project_status: string
+  current_catalog_version?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface DatasetDirectory {
+  id: number
+  dataset_id: number
+  normalized_path: string
+  parent_path?: string
+  direct_image_count: number
+  direct_json_count: number
+  direct_txt_count: number
+  direct_other_count: number
+  recursive_image_count: number
+  recursive_json_count: number
+  recursive_txt_count: number
+  recursive_other_count: number
+}
+
+export interface DatasetFile {
+  id: number
+  dataset_id: number
+  normalized_path: string
+  basename: string
+  extension: string
+  category: string
+  size: number
+  file_state: string
+  created_at: string
+}
+
+export interface AssignmentProgress {
+  assigned_current_count: number
+  lifetime_submitted_count: number
+  submitted_ever_current_count: number
+  original_remaining_count: number
+  rework_remaining_count: number
+  history_unknown_count: number
+  history_coverage: 'complete' | 'partial'
+  status_inconsistent: boolean
+  work_available: boolean
+}
+
+export interface Assignment {
+  progress?: AssignmentProgress
+  id: number
+  name?: string
+  dataset_id: number
+  dataset_name?: string
+  task_type?: string | null
+  assignee_id?: number
+  annotator_id?: number
+  assignee_username?: string
+  status: string
+  target_file_count?: number
+  requested_count?: number
+  allocated_count?: number
+  completed_count?: number
+  accepted_count?: number
+  rejected_count?: number
+  pending_review_count?: number
+  ownership_generation: number
+  created_at: string
+  updated_at: string
+}
+
+export interface AssignmentItem {
+  id: number
+  assignment_id: number
+  file_id: number
+  ordinal?: number
+  normalized_path?: string
+  file_path?: string
+  item_state?: string
+  status?: string
+  error?: string
+  completed_at?: string
+}
+
+export interface ReviewItem {
+  id: number
+  assignment_id: number
+  file_id: number
+  annotator_id: number
+  annotator_username?: string
+  file_path: string
+  reason: string
+  status: string
+  created_at: string
+}
+
+export interface SyncJobRecord {
+  id: number
+  job_type: string
+  status: string
+  payload: Record<string, unknown>
+  attempts: number
+  max_retries: number
+  error?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface AuditEventRecord {
+  id: number
+  user_id?: number
+  username?: string
+  action: string
+  resource_type?: string
+  resource_id?: string
+  details?: Record<string, unknown>
+  target_url?: string | null
+  ip_address?: string | null
+  created_at: string
+}
+
+export interface UserRecord {
+  id: number
+  username: string
+  role: string
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface HandoffStatus {
+  job_id: string
+  dataset_id?: number
+  dataset_name?: string
+  created_at?: string
+  preparation_status?: string
+}
+
+export interface HandoffResult {
+  status: string
+  is_new: boolean
+  dataset_id: number
+  dataset_name: string
+  job_id: string
+  catalog_scan_job_id?: number
+  message: string
+}
+
+// ==========================================
+// API Methods
+// ==========================================
+
+export interface AnnotationOverviewAssignment {
+  progress?: AssignmentProgress
+  id: number
+  directory_scope?: string | null
+  scope_type: string
+  annotator_id: number
+  annotator_username: string
+  allocated_count: number
+  completed_count: number
+  progress_percent: number
+  status: string
+  created_at: string
+}
+
+export interface AnnotationOverviewProject {
+  id: number
+  project_id?: string | null
+  title: string
+  name: string
+  description?: string | null
+  assigned_under: string
+  project_status: string
+  remote_name: string
+  remote_path: string
+  catalog_state: string
+  preparation_progress?: { job_id: string; processed: number; total: number; status: string } | null
+  created_at: string
+  total_images: number
+  available_images: number
+  assigned_images: number
+  completed_images: number
+  progress_percent: number
+  assignment_count: number
+  pending_completion_count: number
+  assignments: AnnotationOverviewAssignment[]
+}
+
+export interface AnnotationOverviewStats {
+  total_projects: number
+  total_images: number
+  available_images: number
+  assigned_images: number
+  completed_images: number
+  active_assignments: number
+  verified_complete: number
+  in_progress: number
+  review_count: number
+  active_annotators: number
+}
+
+export interface PendingCompletionItem {
+  id: number
+  dataset_id: number
+  dataset_title: string
+  annotator_id: number
+  annotator_username: string
+  allocated_count: number
+  directory_scope?: string | null
+  scope_type: string
+  created_at: string
+}
+
+export interface AnnotationOverviewResponse {
+  stats: AnnotationOverviewStats
+  projects: AnnotationOverviewProject[]
+  pending_completions: PendingCompletionItem[]
+  default_remote: string
+}
+
+export interface AnnotationNasBrowseResult {
+  status: string
+  remote?: string
+  current_path: string
+  parent_path?: string | null
+  directories: Array<{ name: string; relative_path: string; mod_time?: string }>
+  images: Array<{ name: string; relative_path: string; size?: number; mod_time?: string }>
+  error?: string
+}
+
+export interface AnnotationNasSummaryResult {
+  status: string
+  path?: string
+  total_files?: number
+  image_count?: number
+  direct_image_count?: number
+  recursive_image_count?: number
+  error?: string
+}
+
+export async function getAnnotationOverview(projectId?: string): Promise<AnnotationOverviewResponse> {
+  return apiFetch<AnnotationOverviewResponse>('/api/v1/annotation/datasets/overview', {
+    query: projectId ? { project_id: projectId } : undefined,
+  })
+}
+
+export async function listDatasets(): Promise<Dataset[]> {
+  return apiFetch<Dataset[]>('/api/v1/annotation/datasets')
+}
+
+export async function getDataset(id: number): Promise<Dataset> {
+  return apiFetch<Dataset>(`/api/v1/annotation/datasets/${id}`)
+}
+
+export async function createDataset(payload: {
+  project_id?: string
+  name: string
+  title?: string
+  description?: string
+  assigned_under?: string
+  project_status?: string
+  remote_name?: string
+  remote_path: string
+  auto_scan?: boolean
+}): Promise<Dataset> {
+  return apiFetch<Dataset>('/api/v1/annotation/datasets', {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+export async function deleteDataset(datasetId: number): Promise<{ message: string }> {
+  return apiFetch<{ message: string }>(`/api/v1/annotation/datasets/${datasetId}`, {
+    method: 'DELETE',
+  })
+}
+
+export async function browseAnnotationNas(path = '', remote?: string): Promise<AnnotationNasBrowseResult> {
+  return apiFetch<AnnotationNasBrowseResult>('/api/v1/annotation/nas/browse', {
+    query: {
+      path,
+      ...(remote ? { remote } : {}),
+    },
+  })
+}
+
+export async function getAnnotationNasDirectorySummary(
+  path = '',
+  remote?: string
+): Promise<AnnotationNasSummaryResult> {
+  return apiFetch<AnnotationNasSummaryResult>('/api/v1/annotation/nas/directory-summary', {
+    query: {
+      path,
+      ...(remote ? { remote } : {}),
+    },
+  })
+}
+
+export async function triggerCatalogScan(datasetId: number): Promise<{ status: string; job_id: number }> {
+  return apiFetch<{ status: string; job_id: number }>(`/api/v1/annotation/datasets/${datasetId}/scan`, {
+    method: 'POST',
+  })
+}
+
+export async function listDatasetDirectories(datasetId: number): Promise<DatasetDirectory[]> {
+  return apiFetch<DatasetDirectory[]>(`/api/v1/annotation/datasets/${datasetId}/directories`)
+}
+
+export async function listDatasetFiles(datasetId: number, query?: { limit?: number; offset?: number; state?: string }): Promise<DatasetFile[]> {
+  return apiFetch<DatasetFile[]>(`/api/v1/annotation/datasets/${datasetId}/files`, { query })
+}
+
+export async function listAssignments(): Promise<Assignment[]> {
+  return apiFetch<Assignment[]>('/api/v1/annotation/assignments')
+}
+
+export async function getAssignment(id: number): Promise<Assignment & { items?: AssignmentItem[] }> {
+  return apiFetch<Assignment & { items?: AssignmentItem[] }>(`/api/v1/annotation/assignments/${id}`)
+}
+
+export async function getAssignmentItems(id: number): Promise<AssignmentItem[]> {
+  return apiFetch<AssignmentItem[]>(`/api/v1/annotation/assignments/${id}/items`)
+}
+
+export interface AssignmentItemAnnotationPayload {
+  item_id: number
+  assignment_id: number
+  file_id: number
+  file_path: string
+  item_state: string
+  error?: string | null
+  annotation_json: {
+    version?: string
+    flags?: Record<string, unknown>
+    shapes?: Array<{
+      label?: string
+      score?: number
+      points?: number[][]
+      shape_type?: string
+      description?: string
+      flags?: Record<string, unknown>
+    }>
+    imagePath?: string
+    imageHeight?: number
+    imageWidth?: number
+    task_type?: string
+    label?: string
+    text?: string
+    description?: string
+    confidence?: number | null
+    engine?: string
+  } | null
+}
+
+export async function getAssignmentItemAnnotation(
+  assignmentId: number,
+  itemId: number
+): Promise<AssignmentItemAnnotationPayload> {
+  return apiFetch<AssignmentItemAnnotationPayload>(
+    `/api/v1/annotation/assignments/${assignmentId}/items/${itemId}/annotation`
+  )
+}
+
+export async function fetchAssignmentImageBlobUrl(assignmentId: number, fileId: number): Promise<string> {
+  const token = localStorage.getItem('nas_token') || ''
+  const headers: Record<string, string> = {
+    'X-API-Key': getApiKey(),
+  }
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
+  }
+  const resp = await fetch(`/api/v1/annotation/assignments/${assignmentId}/images/${fileId}`, {
+    credentials: 'include',
+    headers,
+  })
+  if (!resp.ok) {
+    throw new Error(`Failed to load image (HTTP ${resp.status})`)
+  }
+  const blob = await resp.blob()
+  return URL.createObjectURL(blob)
+}
+
+export interface EligibleCountResponse {
+  dataset_id: number
+  scope: string
+  scope_type: string
+  eligible_count: number
+  annotated_count?: number
+  unannotated_count?: number
+  selected_annotated_count?: number
+  selected_unannotated_count?: number
+}
+
+export async function getDatasetEligibleCount(
+  datasetId: number,
+  scope = '',
+  scopeType = 'RECURSIVE',
+  requestedCount?: number
+): Promise<EligibleCountResponse> {
+  return apiFetch(`/api/v1/annotation/datasets/${datasetId}/eligible-count`, {
+    query: {
+      scope,
+      scope_type: scopeType,
+      ...(requestedCount !== undefined && requestedCount > 0 ? { requested_count: requestedCount } : {}),
+    },
+  })
+}
+
+export async function createAssignment(payload: {
+  dataset_id: number
+  annotator_id: number
+  requested_count: number
+  directory_scope?: string
+  scope_type?: string
+  batch_size?: number
+}): Promise<Assignment> {
+  return apiFetch<Assignment>('/api/v1/annotation/assignments', {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+export async function cancelAssignment(id: number): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/assignments/${id}/cancel`, {
+    method: 'POST',
+  })
+}
+
+export async function pauseAssignment(id: number): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/assignments/${id}/pause`, {
+    method: 'POST',
+  })
+}
+
+export async function resumeAssignment(id: number): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/assignments/${id}/resume`, {
+    method: 'POST',
+  })
+}
+
+export async function approveAssignmentCompletion(id: number): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/assignments/${id}/approve-completion`, {
+    method: 'POST',
+  })
+}
+
+export async function acceptSubmittedAssignmentItems(
+  id: number,
+): Promise<{ accepted_count: number; remaining_unreviewed: number; status: string; message: string }> {
+  return apiFetch<{ accepted_count: number; remaining_unreviewed: number; status: string; message: string }>(
+    `/api/v1/annotation/assignments/${id}/accept-submitted`,
+    {
+      method: 'POST',
+    },
+  )
+}
+
+export async function denyAssignmentCompletion(id: number, reason?: string): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/assignments/${id}/deny-completion`, {
+    method: 'POST',
+    body: { reason: reason || 'Needs further review' },
+  })
+}
+
+export interface AssignmentReviewSummary {
+  assignment_id: number
+  dataset_id: number
+  dataset_name: string
+  annotator_id: number
+  annotator_username: string
+  status: string
+  total_assigned: number
+  completed: number
+  accepted: number
+  rejected: number
+  pending_review: number
+}
+
+export interface SubmissionReviewItem {
+  item_id: number
+  assignment_id: number
+  dataset_id: number
+  dataset_name: string
+  task_type?: string | null
+  annotator_id: number
+  annotator_username: string
+  file_id: number
+  file_path: string
+  item_state: string
+  rejection_comment?: string | null
+  submission_id?: number | null
+  shapes_count: number
+  labels: string[]
+  submitted_at?: string | null
+  raw_prediction?: string | null
+  final_transcription?: string | null
+  confidence?: number | null
+  is_unreadable?: boolean
+  is_manually_corrected?: boolean
+  crop_image_url?: string | null
+}
+
+export async function getReviewSummary(
+  assignmentId?: number,
+  stateFilter?: string
+): Promise<{ assignments: AssignmentReviewSummary[]; items: SubmissionReviewItem[] }> {
+  return apiFetch('/api/v1/annotation/submissions/review-summary', {
+    query: {
+      ...(assignmentId !== undefined ? { assignment_id: assignmentId } : {}),
+      ...(stateFilter ? { state_filter: stateFilter } : {}),
+    },
+  })
+}
+
+export async function decideItemReview(
+  itemId: number,
+  decision: 'ACCEPT' | 'REJECT' | 'DUMP',
+  comment?: string
+): Promise<{ status: string; item_id: number; item_state: string; assignment_status: string; comment?: string }> {
+  return apiFetch(`/api/v1/annotation/submissions/reviews/${itemId}/decide`, {
+    method: 'POST',
+    body: { decision, comment },
+  })
+}
+
+export async function dispatchRejectedToAnnotator(
+  assignmentId: number
+): Promise<{ status: string; assignment_id: number; annotator_id: number; dispatched_count: number; assignment_status: string }> {
+  return apiFetch(`/api/v1/annotation/submissions/assignments/${assignmentId}/dispatch-rejected`, {
+    method: 'POST',
+  })
+}
+
+export async function listReviewQueue(): Promise<ReviewItem[]> {
+  return apiFetch<ReviewItem[]>('/api/v1/annotation/submissions/reviews')
+}
+
+export async function decideReview(
+  id: number,
+  decision: 'APPROVED' | 'REJECTED',
+  notes?: string
+): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/reviews/${id}/decide`, {
+    method: 'POST',
+    body: { decision, notes },
+  })
+}
+
+export async function listSyncJobs(): Promise<SyncJobRecord[]> {
+  return apiFetch<SyncJobRecord[]>('/api/v1/annotation/jobs')
+}
+
+export async function retrySyncJob(id: number): Promise<{ status: string }> {
+  return apiFetch<{ status: string }>(`/api/v1/annotation/jobs/${id}/retry`, {
+    method: 'POST',
+  })
+}
+
+export async function listAuditEvents(): Promise<AuditEventRecord[]> {
+  return apiFetch<AuditEventRecord[]>('/api/v1/annotation/audit')
+}
+
+export interface ActivityOverviewResponse {
+  projects: Array<{
+    id: string
+    name: string
+    project_code: string | null
+    project_type: string
+    task_type: string
+    created_by_id: number | null
+    created_by_username: string
+    created_at: string | null
+  }>
+  jobs: Array<{
+    id: string
+    name: string
+    query: string
+    project_id: string | null
+    project_name: string
+    status: string
+    target_count: number
+    accepted_count: number
+    downloaded_count: number
+    created_by_username: string
+    created_at: string | null
+  }>
+  assignments: Array<{
+    id: number
+    name: string
+    project_id?: string | null
+    project_name: string
+    annotator_username: string
+    status: string
+    allocated_count: number
+    created_at: string | null
+  }>
+}
+
+export async function getActivityOverview(): Promise<ActivityOverviewResponse> {
+  return apiFetch<ActivityOverviewResponse>('/api/v1/annotation/audit/overview')
+}
+
+export async function listUsers(): Promise<UserRecord[]> {
+  return apiFetch<UserRecord[]>('/api/v1/users')
+}
+
+export async function createUser(payload: {
+  username: string
+  password: string
+  role: string
+}): Promise<UserRecord> {
+  return apiFetch<UserRecord>('/api/v1/users', {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+export async function toggleUserActive(userId: number, isActive: boolean): Promise<UserRecord> {
+  return apiFetch<UserRecord>(`/api/v1/users/${userId}`, {
+    method: 'PATCH',
+    body: { is_active: isActive },
+  })
+}
+
+export async function deleteUser(userId: number): Promise<{ status: string; message: string }> {
+  return apiFetch<{ status: string; message: string }>(`/api/v1/users/${userId}`, {
+    method: 'DELETE',
+  })
+}
+
+export interface DeviceRecord {
+  id: number
+  user_id: number
+  username: string | null
+  device_identifier: string
+  name: string
+  is_active: boolean
+  last_seen_at: string | null
+}
+
+export async function listDevices(): Promise<DeviceRecord[]> {
+  return apiFetch<DeviceRecord[]>('/api/v1/users/devices/list')
+}
+
+export async function deleteDevice(deviceId: number): Promise<{ status: string; message: string }> {
+  return apiFetch<{ status: string; message: string }>(`/api/v1/users/devices/${deviceId}`, {
+    method: 'DELETE',
+  })
+}
+
+export async function downloadDesktopClient(): Promise<void> {
+  const res = await fetch('/api/v1/users/desktop-client/download', {
+    method: 'GET',
+    credentials: 'include',
+  })
+  if (!res.ok) {
+    let msg = `Download failed (${res.status})`
+    try {
+      const data = await res.json()
+      if (data?.detail) msg = String(data.detail)
+    } catch {
+      // ignore non-json
+    }
+    throw new Error(msg)
+  }
+  const blob = await res.blob()
+  const url = window.URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'DataNexus-Annotator-Client.zip'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  window.URL.revokeObjectURL(url)
+}
+
+export interface JobAnnotationBatchSummary {
+  id: number
+  annotator_id: number
+  annotator_username: string
+  status: string
+  job_item_count: number
+  allocated_count: number
+  created_at?: string | null
+}
+
+export interface JobAnnotationSummary {
+  job_id: string
+  job_status: string
+  dataset_id?: number | null
+  dataset_name?: string | null
+  preparation_status?: string | null
+  total_job_images: number
+  prepared_job_images: number
+  eligible_job_images: number
+  assigned_job_images: number
+  assignments: JobAssignmentSummaryItem[]
+}
+
+export interface JobAssignmentSummaryItem {
+  id: number
+  annotator_id: number
+  annotator_username: string
+  status: string
+  job_item_count: number
+  allocated_count: number
+  created_at?: string | null
+}
+
+export async function getJobAnnotationSummary(jobId: string): Promise<JobAnnotationSummary> {
+  return apiFetch<JobAnnotationSummary>(`/api/v1/handoff/jobs/${jobId}/annotation-summary`)
+}
+
+export async function createJobAnnotationBatches(
+  jobId: string,
+  payload: { annotator_id: number; batch_size: number; total_count?: number },
+): Promise<{ created_count: number; total_assigned: number; assignment_ids: number[]; message: string }> {
+  return apiFetch(`/api/v1/handoff/jobs/${jobId}/create-batches`, {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+export async function getHandoffStatus(jobId: string): Promise<HandoffStatus> {
+  return apiFetch<HandoffStatus>(`/api/v1/handoff/jobs/${jobId}/status`)
+}
+
+export async function sendJobToAnnotation(jobId: string): Promise<HandoffResult> {
+  return apiFetch<HandoffResult>(`/api/v1/handoff/jobs/${jobId}/send-to-annotation`, {
+    method: 'POST',
+  })
+}

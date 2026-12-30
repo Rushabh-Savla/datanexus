@@ -1,0 +1,390 @@
+name: unified_platform
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: unified_db
+    restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.75
+    command: ["postgres", "-c", "max_connections=300"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: unified_platform
+    ports:
+      - "15436:5432"
+    volumes:
+      - unified_db_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d unified_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - unified_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: unified_redis
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.25
+    command: redis-server --port 16378
+    ports:
+      - "16378:16378"
+    volumes:
+      - unified_db_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "16378", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - unified_net
+
+  api:
+    image: unified_platform-api
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: unified_api
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    env_file:
+      - .env
+    command: >
+      sh -c "uv run --no-sync alembic upgrade head &&
+             uv run --no-sync python -m app.cli create-admin --username admin --password AdminSecret123! || true &&
+             exec uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port 18000"
+    environment:
+      DATABASE_URL: &platform_database_url postgresql+psycopg://postgres:postgres@db:5432/unified_platform
+      REDIS_URL: &platform_redis_url redis://redis:16378/0
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-unified-vision-platform-production-key-928471}
+      ACCESS_TOKEN_EXPIRE_MINUTES: 1440
+      DEFAULT_REMOTE_NAME: nas_default
+      DATASET_ROOT: /data/datasets
+      RCLONE_CONFIG_PATH: /app/secrets/rclone.conf
+      RAM_STAGING_PATH: ${RAM_STAGING_PATH:-/app/ram_staging}
+      RAM_STAGING_MAX_BYTES: ${RAM_STAGING_MAX_BYTES:-2147483648}
+      RAM_BUFFER_MAX_BYTES: ${RAM_BUFFER_MAX_BYTES:-2147483648}
+      RAM_STAGING_HIGH_WATERMARK: ${RAM_STAGING_HIGH_WATERMARK:-0.80}
+      RAM_STAGING_RESUME_WATERMARK: ${RAM_STAGING_RESUME_WATERMARK:-0.65}
+      REQUIRE_RAM_TMPFS: ${REQUIRE_RAM_TMPFS:-true}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      KAGGLE_API_TOKEN: ${KAGGLE_KEY:-}
+      ROBOFLOW_API_KEY: ${ROBOFLOW_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./local-app:/app/local-app:ro
+      - ./secrets:/app/secrets
+      - /home/easemyai/.cache/huggingface:/root/.cache/huggingface
+      - unified_nas_data:/data
+      - unified_nas_data:/app/nas_data
+      - unified_work_data:/app/work_data
+      - unified_staging_data:/app/staging
+      - unified_ram_staging:/app/ram_staging
+    expose:
+      - "18000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - unified_net
+
+  worker-io: &curation_worker
+    image: unified_platform-api
+    container_name: unified_worker_io
+    restart: unless-stopped
+    mem_limit: 4g
+    cpus: 3.0
+    shm_size: 256m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, video]
+    env_file:
+      - .env
+    command: uv run --no-sync celery -A app.workers.celery_app worker -Q discovery,download,standardize,cleanup,orchestration,export -c 2 --max-tasks-per-child=25 -l info
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/unified_platform
+      REDIS_URL: redis://redis:16378/0
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-unified-vision-platform-production-key-928471}
+      DATASET_ROOT: /data/datasets
+      RAM_STAGING_PATH: ${RAM_STAGING_PATH:-/app/ram_staging}
+      RAM_STAGING_MAX_BYTES: ${RAM_STAGING_MAX_BYTES:-2147483648}
+      RAM_BUFFER_MAX_BYTES: ${RAM_BUFFER_MAX_BYTES:-2147483648}
+      RAM_STAGING_HIGH_WATERMARK: ${RAM_STAGING_HIGH_WATERMARK:-0.80}
+      RAM_STAGING_RESUME_WATERMARK: ${RAM_STAGING_RESUME_WATERMARK:-0.65}
+      REQUIRE_RAM_TMPFS: ${REQUIRE_RAM_TMPFS:-true}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      KAGGLE_API_TOKEN: ${KAGGLE_KEY:-}
+      ROBOFLOW_API_KEY: ${ROBOFLOW_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./local-app:/app/local-app:ro
+      - ./secrets:/app/secrets
+      - /home/easemyai/.cache/huggingface:/root/.cache/huggingface
+      - unified_nas_data:/data
+      - unified_nas_data:/app/nas_data
+      - unified_work_data:/app/work_data
+      - unified_staging_data:/app/staging
+      - unified_ram_staging:/app/ram_staging
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  # Dataset snapshots run independently of ingestion and GPU availability.
+  worker-versioning:
+    extends:
+      service: api
+    container_name: unified_worker_versioning
+    mem_limit: 2g
+    cpus: 1.0
+    environment:
+      DVC_NAS_ROOT: ${DVC_NAS_ROOT:-}
+    command: ["/app/.venv/bin/python", "-m", "celery", "-A", "app.workers.celery_app", "worker", "-Q", "versioning", "-c", "1", "--hostname=versioning@%h", "--max-tasks-per-child=5", "-l", "info"]
+    healthcheck:
+      disable: true
+
+  worker-batch:
+    <<: *curation_worker
+    container_name: unified_worker_batch
+    mem_limit: 1536m
+    cpus: 0.5
+    shm_size: 64m
+    command: uv run --no-sync celery -A app.workers.celery_app worker -Q batch_processing -c 2 --max-tasks-per-child=50 -l info
+
+  # Keep NAS delivery and recovery available while ingestion slots are busy.
+  worker-nas:
+    <<: *curation_worker
+    container_name: unified_worker_nas
+    mem_limit: 1g
+    cpus: 0.5
+    deploy: {}
+    command: uv run --no-sync celery -A app.workers.celery_app worker -Q nas_transfer,standardize -c 1 --hostname=nas@%h --max-tasks-per-child=25 -l info
+
+  worker-gpu:
+    profiles: ["gpu"]
+    image: unified_platform-api
+    container_name: unified_worker_gpu
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 1.0
+    env_file:
+      - .env
+    command: uv run --no-sync celery -A app.workers.celery_app worker -Q filtering -c 2 -l info
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/unified_platform
+      REDIS_URL: redis://redis:16378/0
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-unified-vision-platform-production-key-928471}
+      DATASET_ROOT: /data/datasets
+      RAM_STAGING_PATH: ${RAM_STAGING_PATH:-/app/ram_staging}
+      RAM_STAGING_MAX_BYTES: ${RAM_STAGING_MAX_BYTES:-2147483648}
+      RAM_BUFFER_MAX_BYTES: ${RAM_BUFFER_MAX_BYTES:-2147483648}
+      RAM_STAGING_HIGH_WATERMARK: ${RAM_STAGING_HIGH_WATERMARK:-0.80}
+      RAM_STAGING_RESUME_WATERMARK: ${RAM_STAGING_RESUME_WATERMARK:-0.65}
+      REQUIRE_RAM_TMPFS: ${REQUIRE_RAM_TMPFS:-true}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      KAGGLE_API_TOKEN: ${KAGGLE_KEY:-}
+      ROBOFLOW_API_KEY: ${ROBOFLOW_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./local-app:/app/local-app:ro
+      - ./secrets:/app/secrets
+      - /home/easemyai/.cache/huggingface:/root/.cache/huggingface
+      - unified_nas_data:/data
+      - unified_nas_data:/app/nas_data
+      - unified_work_data:/app/work_data
+      - unified_staging_data:/app/staging
+      - unified_ram_staging:/app/ram_staging
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  beat:
+    image: unified_platform-api
+    container_name: unified_beat
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.25
+    env_file:
+      - .env
+    command: uv run --no-sync celery -A app.workers.celery_app beat -l info
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/unified_platform
+      REDIS_URL: redis://redis:16378/0
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-unified-vision-platform-production-key-928471}
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  worker-reporting:
+    image: unified_platform-api
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.25
+    env_file:
+      - .env
+    command: uv run --no-sync celery -A app.workers.celery_app worker -Q reporting -c 1 -l info
+    environment:
+      DATABASE_URL: *platform_database_url
+      REDIS_URL: *platform_redis_url
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      DB_POOL_SIZE: 2
+      DB_MAX_OVERFLOW: 0
+    volumes:
+      - ./backend/app:/app/app
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  sync-worker:
+    image: unified_platform-api
+    container_name: unified_sync_worker
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    env_file:
+      - .env
+    command: uv run --no-sync python -m app.workers.sync_worker.worker
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/unified_platform
+      REDIS_URL: redis://redis:16378/0
+      CELERY_BROKER_URL: redis://redis:16378/0
+      CELERY_RESULT_BACKEND: redis://redis:16378/0
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-unified-vision-platform-production-key-928471}
+      DATASET_ROOT: /data/datasets
+      RAM_STAGING_PATH: ${RAM_STAGING_PATH:-/app/ram_staging}
+      RAM_STAGING_MAX_BYTES: ${RAM_STAGING_MAX_BYTES:-2147483648}
+      RAM_BUFFER_MAX_BYTES: ${RAM_BUFFER_MAX_BYTES:-2147483648}
+      RAM_STAGING_HIGH_WATERMARK: ${RAM_STAGING_HIGH_WATERMARK:-0.80}
+      RAM_STAGING_RESUME_WATERMARK: ${RAM_STAGING_RESUME_WATERMARK:-0.65}
+      REQUIRE_RAM_TMPFS: ${REQUIRE_RAM_TMPFS:-true}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      KAGGLE_API_TOKEN: ${KAGGLE_KEY:-}
+      ROBOFLOW_API_KEY: ${ROBOFLOW_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./local-app:/app/local-app:ro
+      - ./secrets:/app/secrets
+      - /home/easemyai/.cache/huggingface:/root/.cache/huggingface
+      - unified_nas_data:/data
+      - unified_nas_data:/app/nas_data
+      - unified_work_data:/app/work_data
+      - unified_staging_data:/app/staging
+      - unified_ram_staging:/app/ram_staging
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  flower:
+    image: unified_platform-api
+    container_name: unified_flower
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.25
+    command: uv run --no-sync celery -A app.workers.celery_app flower --port=15555 --url_prefix=flower
+    environment:
+      REDIS_URL: redis://redis:16378/0
+    ports:
+      - "15555:15555"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    container_name: unified_gateway
+    restart: unless-stopped
+    mem_limit: 96m
+    cpus: 0.25
+    ports:
+      - "18082:80"
+      - "18083:18083"
+      - "18084:18084"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - unified_net
+
+networks:
+  unified_net:
+    driver: bridge
+
+volumes:
+  unified_db_postgres_data:
+  unified_db_redis_data:
+  unified_nas_data:
+  unified_work_data:
+  unified_staging_data:
+  unified_ram_staging:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=${RAM_STAGING_SIZE:-2g},mode=1777

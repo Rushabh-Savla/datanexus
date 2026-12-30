@@ -1,0 +1,1202 @@
+[
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "template": "/api/v1/auth/login",
+    "field": "username"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "template": "/api/v1/auth/login",
+    "field": "password"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/auth/change-password",
+    "template": "/api/v1/auth/change-password",
+    "field": "old_password"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/auth/change-password",
+    "template": "/api/v1/auth/change-password",
+    "field": "new_password"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/users",
+    "template": "/api/v1/users",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/users",
+    "template": "/api/v1/users",
+    "field": "username"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/users",
+    "template": "/api/v1/users",
+    "field": "password"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/users",
+    "template": "/api/v1/users",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "PATCH",
+    "path": "/api/v1/users/1",
+    "template": "/api/v1/users/{user_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "DELETE",
+    "path": "/api/v1/users/1",
+    "template": "/api/v1/users/{user_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/users/devices/list",
+    "template": "/api/v1/users/devices/list",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/users/devices/enroll",
+    "template": "/api/v1/users/devices/enroll",
+    "field": "name"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/users/devices/enroll",
+    "template": "/api/v1/users/devices/enroll",
+    "field": "device_identifier"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/users/heartbeat",
+    "template": "/api/v1/users/heartbeat",
+    "field": "device_identifier"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/projects/dashboard/assignment-overview",
+    "template": "/api/v1/projects/dashboard/assignment-overview",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignment-overview",
+    "template": "/api/v1/projects/{project_id}/assignment-overview",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects",
+    "template": "/api/v1/projects",
+    "field": "name"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects",
+    "template": "/api/v1/projects",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "PATCH",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001",
+    "template": "/api/v1/projects/{project_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "DELETE",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001",
+    "template": "/api/v1/projects/{project_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/batches",
+    "template": "/api/v1/projects/{project_id}/batches",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignments",
+    "template": "/api/v1/projects/{project_id}/assignments",
+    "field": "title"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignments",
+    "template": "/api/v1/projects/{project_id}/assignments",
+    "field": "annotator_user_id"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignments",
+    "template": "/api/v1/projects/{project_id}/assignments",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs",
+    "template": "/api/v1/projects/{project_id}/jobs",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/start",
+    "template": "/api/v1/projects/{project_id}/jobs/{job_id}/start",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/pause",
+    "template": "/api/v1/projects/{project_id}/jobs/{job_id}/pause",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/resume",
+    "template": "/api/v1/projects/{project_id}/jobs/{job_id}/resume",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/cancel",
+    "template": "/api/v1/projects/{project_id}/jobs/{job_id}/cancel",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/reviews",
+    "template": "/api/v1/projects/{project_id}/reviews",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/reviews/1",
+    "template": "/api/v1/projects/{project_id}/reviews/{item_id}",
+    "field": "action"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/reviews/1",
+    "template": "/api/v1/projects/{project_id}/reviews/{item_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews/00000000-0000-4000-8000-000000000001/action",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews/{review_id}/action",
+    "field": "action"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews/00000000-0000-4000-8000-000000000001/action",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews/{review_id}/action",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/versions",
+    "template": "/api/v1/projects/{project_id}/versions",
+    "field": "version_tag"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/versions",
+    "template": "/api/v1/projects/{project_id}/versions",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/xanylabeling/repair",
+    "template": "/api/v1/projects/{project_id}/xanylabeling/repair",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/jobs",
+    "template": "/api/v1/curation/jobs",
+    "field": "query"
+  },
+  {
+    "kind": "missing",
+    "method": "PATCH",
+    "path": "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/storage",
+    "template": "/api/v1/curation/jobs/{job_id}/storage",
+    "field": "nas_storage_path"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/credentials",
+    "template": "/api/v1/curation/credentials",
+    "field": "source_type"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/credentials",
+    "template": "/api/v1/curation/credentials",
+    "field": "label"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/credentials",
+    "template": "/api/v1/curation/credentials",
+    "field": "key_name"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/credentials",
+    "template": "/api/v1/curation/credentials",
+    "field": "value"
+  },
+  {
+    "kind": "missing",
+    "method": "PUT",
+    "path": "/api/v1/curation/nas/config",
+    "template": "/api/v1/curation/nas/config",
+    "field": "protocol"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/curation/nas/create-folder",
+    "template": "/api/v1/curation/nas/create-folder",
+    "field": "folder_path"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments",
+    "template": "/api/v1/annotation/assignments",
+    "field": "dataset_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments",
+    "template": "/api/v1/annotation/assignments",
+    "field": "annotator_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments",
+    "template": "/api/v1/annotation/assignments",
+    "field": "requested_count"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments",
+    "template": "/api/v1/annotation/assignments",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments/1/pause",
+    "template": "/api/v1/annotation/assignments/{assignment_id}/pause",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments/1/resume",
+    "template": "/api/v1/annotation/assignments/{assignment_id}/resume",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments/1/cancel",
+    "template": "/api/v1/annotation/assignments/{assignment_id}/cancel",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments/1/approve-completion",
+    "template": "/api/v1/annotation/assignments/{assignment_id}/approve-completion",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/assignments/1/deny-completion",
+    "template": "/api/v1/annotation/assignments/{assignment_id}/deny-completion",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/datasets/overview",
+    "template": "/api/v1/annotation/datasets/overview",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/datasets",
+    "template": "/api/v1/annotation/datasets",
+    "field": "name"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/datasets",
+    "template": "/api/v1/annotation/datasets",
+    "field": "remote_path"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/datasets",
+    "template": "/api/v1/annotation/datasets",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "DELETE",
+    "path": "/api/v1/annotation/datasets/1",
+    "template": "/api/v1/annotation/datasets/{dataset_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/datasets/1/scan",
+    "template": "/api/v1/annotation/datasets/{dataset_id}/scan",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/datasets/1/eligible-count",
+    "template": "/api/v1/annotation/datasets/{dataset_id}/eligible-count",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/datasets/1/consolidate",
+    "template": "/api/v1/annotation/datasets/{dataset_id}/consolidate",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "file_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "ownership_generation"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "idempotency_key"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "content_hash"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions",
+    "template": "/api/v1/annotation/submissions",
+    "field": "annotation_json"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/bulk",
+    "template": "/api/v1/annotation/submissions/bulk",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/bulk",
+    "template": "/api/v1/annotation/submissions/bulk",
+    "field": "ownership_generation"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/bulk",
+    "template": "/api/v1/annotation/submissions/bulk",
+    "field": "items"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/background",
+    "template": "/api/v1/annotation/submissions/background",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/background",
+    "template": "/api/v1/annotation/submissions/background",
+    "field": "file_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/background/bulk",
+    "template": "/api/v1/annotation/submissions/background/bulk",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/background/bulk",
+    "template": "/api/v1/annotation/submissions/background/bulk",
+    "field": "file_ids"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/submissions/reviews",
+    "template": "/api/v1/annotation/submissions/reviews",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/reviews/1/approve-background",
+    "template": "/api/v1/annotation/submissions/reviews/{item_id}/approve-background",
+    "field": "approved"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/reviews/1/approve-background",
+    "template": "/api/v1/annotation/submissions/reviews/{item_id}/approve-background",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/submissions/review-summary",
+    "template": "/api/v1/annotation/submissions/review-summary",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/reviews/1/decide",
+    "template": "/api/v1/annotation/submissions/reviews/{item_id}/decide",
+    "field": "decision"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/reviews/1/decide",
+    "template": "/api/v1/annotation/submissions/reviews/{item_id}/decide",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/submissions/assignments/1/dispatch-rejected",
+    "template": "/api/v1/annotation/submissions/assignments/{assignment_id}/dispatch-rejected",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/nas/browse",
+    "template": "/api/v1/annotation/nas/browse",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/nas/directory-summary",
+    "template": "/api/v1/annotation/nas/directory-summary",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/nas/test",
+    "template": "/api/v1/annotation/nas/test",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/annotation/jobs",
+    "template": "/api/v1/annotation/jobs",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/annotation/jobs/1/retry",
+    "template": "/api/v1/annotation/jobs/{job_id}/retry",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/handoff/jobs/00000000-0000-4000-8000-000000000001/send-to-annotation",
+    "template": "/api/v1/handoff/jobs/{job_id}/send-to-annotation",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/assignments",
+    "template": "/api/v1/assignments",
+    "field": "dataset_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/assignments",
+    "template": "/api/v1/assignments",
+    "field": "annotator_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/assignments",
+    "template": "/api/v1/assignments",
+    "field": "requested_count"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments",
+    "template": "/api/v1/assignments",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments/1/pause",
+    "template": "/api/v1/assignments/{assignment_id}/pause",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments/1/resume",
+    "template": "/api/v1/assignments/{assignment_id}/resume",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments/1/cancel",
+    "template": "/api/v1/assignments/{assignment_id}/cancel",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments/1/approve-completion",
+    "template": "/api/v1/assignments/{assignment_id}/approve-completion",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/assignments/1/deny-completion",
+    "template": "/api/v1/assignments/{assignment_id}/deny-completion",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/datasets/overview",
+    "template": "/api/v1/datasets/overview",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/datasets",
+    "template": "/api/v1/datasets",
+    "field": "name"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/datasets",
+    "template": "/api/v1/datasets",
+    "field": "remote_path"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/datasets",
+    "template": "/api/v1/datasets",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "DELETE",
+    "path": "/api/v1/datasets/1",
+    "template": "/api/v1/datasets/{dataset_id}",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/datasets/1/scan",
+    "template": "/api/v1/datasets/{dataset_id}/scan",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/datasets/1/eligible-count",
+    "template": "/api/v1/datasets/{dataset_id}/eligible-count",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/datasets/1/consolidate",
+    "template": "/api/v1/datasets/{dataset_id}/consolidate",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "file_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "ownership_generation"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "idempotency_key"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "content_hash"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions",
+    "template": "/api/v1/submissions",
+    "field": "annotation_json"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/bulk",
+    "template": "/api/v1/submissions/bulk",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/bulk",
+    "template": "/api/v1/submissions/bulk",
+    "field": "ownership_generation"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/bulk",
+    "template": "/api/v1/submissions/bulk",
+    "field": "items"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/background",
+    "template": "/api/v1/submissions/background",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/background",
+    "template": "/api/v1/submissions/background",
+    "field": "file_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/background/bulk",
+    "template": "/api/v1/submissions/background/bulk",
+    "field": "assignment_id"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/background/bulk",
+    "template": "/api/v1/submissions/background/bulk",
+    "field": "file_ids"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/submissions/reviews",
+    "template": "/api/v1/submissions/reviews",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/reviews/1/approve-background",
+    "template": "/api/v1/submissions/reviews/{item_id}/approve-background",
+    "field": "approved"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/submissions/reviews/1/approve-background",
+    "template": "/api/v1/submissions/reviews/{item_id}/approve-background",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/submissions/review-summary",
+    "template": "/api/v1/submissions/review-summary",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/submissions/reviews/1/decide",
+    "template": "/api/v1/submissions/reviews/{item_id}/decide",
+    "field": "decision"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/submissions/reviews/1/decide",
+    "template": "/api/v1/submissions/reviews/{item_id}/decide",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/submissions/assignments/1/dispatch-rejected",
+    "template": "/api/v1/submissions/assignments/{assignment_id}/dispatch-rejected",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/nas/browse",
+    "template": "/api/v1/nas/browse",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/nas/directory-summary",
+    "template": "/api/v1/nas/directory-summary",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/nas/test",
+    "template": "/api/v1/nas/test",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "GET",
+    "path": "/api/v1/jobs",
+    "template": "/api/v1/jobs",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/jobs/1/retry",
+    "template": "/api/v1/jobs/{job_id}/retry",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/heartbeat",
+    "template": "/api/v1/heartbeat",
+    "field": "device_identifier"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/devices/enroll",
+    "template": "/api/v1/devices/enroll",
+    "field": "name"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/devices/enroll",
+    "template": "/api/v1/devices/enroll",
+    "field": "device_identifier"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/reports/generate",
+    "template": "/api/v1/reports/generate",
+    "field": "report_date"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/annotation-activity/sync",
+    "template": "/api/v1/annotation-activity/sync",
+    "field": "events"
+  },
+  {
+    "kind": "role",
+    "method": "POST",
+    "path": "/api/v1/ocr/projects/00000000-0000-4000-8000-000000000001/process",
+    "template": "/api/v1/ocr/projects/{project_id}/process",
+    "field": "ANNOTATOR"
+  },
+  {
+    "kind": "missing",
+    "method": "POST",
+    "path": "/api/v1/ocr/assignments/1/items/1/submit",
+    "template": "/api/v1/ocr/assignments/{assignment_id}/items/{file_id}/submit",
+    "field": "action"
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects",
+    "path": "/api/v1/projects",
+    "field": "skip",
+    "value": -1,
+    "limit": 0
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects",
+    "path": "/api/v1/projects",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/projects",
+    "path": "/api/v1/projects",
+    "field": "limit",
+    "value": 101,
+    "limit": 100
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/images",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/images",
+    "field": "page",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/images",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/images",
+    "field": "page_size",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/images",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/images",
+    "field": "page_size",
+    "value": 101,
+    "limit": 100
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/predictions",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/predictions",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/predictions",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/predictions",
+    "field": "limit",
+    "value": 501,
+    "limit": 500
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/predictions",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/predictions",
+    "field": "offset",
+    "value": -1,
+    "limit": 0
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews",
+    "field": "limit",
+    "value": 501,
+    "limit": 500
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/projects/{project_id}/annotation-reviews",
+    "path": "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews",
+    "field": "offset",
+    "value": -1,
+    "limit": 0
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/curation/jobs",
+    "path": "/api/v1/curation/jobs",
+    "field": "limit",
+    "value": 201,
+    "limit": 200
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/curation/jobs/{job_id}/assets",
+    "path": "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/assets",
+    "field": "limit",
+    "value": 501,
+    "limit": 500
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/annotation/datasets/{dataset_id}/files",
+    "path": "/api/v1/annotation/datasets/1/files",
+    "field": "limit",
+    "value": 1001,
+    "limit": 1000
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/annotation/datasets/{dataset_id}/eligible-count",
+    "path": "/api/v1/annotation/datasets/1/eligible-count",
+    "field": "requested_count",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/datasets/{dataset_id}/files",
+    "path": "/api/v1/datasets/1/files",
+    "field": "limit",
+    "value": 1001,
+    "limit": 1000
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/datasets/{dataset_id}/eligible-count",
+    "path": "/api/v1/datasets/1/eligible-count",
+    "field": "requested_count",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/reports/history",
+    "path": "/api/v1/reports/history",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/reports/history",
+    "path": "/api/v1/reports/history",
+    "field": "limit",
+    "value": 101,
+    "limit": 100
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity",
+    "path": "/api/v1/annotation-activity",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity",
+    "path": "/api/v1/annotation-activity",
+    "field": "limit",
+    "value": 101,
+    "limit": 100
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity/images/{image_id}",
+    "path": "/api/v1/annotation-activity/images/1",
+    "field": "limit",
+    "value": 0,
+    "limit": 1
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity/images/{image_id}",
+    "path": "/api/v1/annotation-activity/images/1",
+    "field": "limit",
+    "value": 101,
+    "limit": 100
+  },
+  {
+    "kind": "minimum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity/images/{image_id}",
+    "path": "/api/v1/annotation-activity/images/1",
+    "field": "offset",
+    "value": -1,
+    "limit": 0
+  },
+  {
+    "kind": "maximum",
+    "method": "GET",
+    "template": "/api/v1/annotation-activity/images/{image_id}",
+    "path": "/api/v1/annotation-activity/images/1",
+    "field": "offset",
+    "value": 100001,
+    "limit": 100000
+  }
+]

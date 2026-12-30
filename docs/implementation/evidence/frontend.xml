@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="91" failures="0" errors="0" time="2.170663766">
+    <testsuite name="src/hooks/useInView.test.tsx" timestamp="2026-12-24T07:37:14.200Z" hostname="39451b8ddf21" tests="6" failures="0" errors="0" skipped="0" time="0.098013637">
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; starts false" time="0.055519516">
+        </testcase>
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; flips true once the observer reports intersecting" time="0.011675014">
+        </testcase>
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; stays false if the observer reports not intersecting" time="0.007560382">
+        </testcase>
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; disconnects the observer after first becoming visible" time="0.010111617">
+        </testcase>
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; passes rootMargin through to the observer options" time="0.005013057">
+        </testcase>
+        <testcase classname="src/hooks/useInView.test.tsx" name="useInView &gt; defaults rootMargin to 200px" time="0.00344432">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/useJobProgressSocket.test.tsx" timestamp="2026-12-24T07:37:14.202Z" hostname="39451b8ddf21" tests="3" failures="0" errors="0" skipped="0" time="0.075192705">
+        <testcase classname="src/hooks/useJobProgressSocket.test.tsx" name="useJobProgressSocket &gt; additively merges progress_delta onto both the progress and detail caches" time="0.044411633">
+        </testcase>
+        <testcase classname="src/hooks/useJobProgressSocket.test.tsx" name="useJobProgressSocket &gt; does not hand-merge relevance_filter_complete — it invalidates instead" time="0.017317958">
+        </testcase>
+        <testcase classname="src/hooks/useJobProgressSocket.test.tsx" name="useJobProgressSocket &gt; closes the socket intentionally on a terminal job_status and does not reconnect" time="0.008957719">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/annotationGeometry.test.ts" timestamp="2026-12-24T07:37:14.206Z" hostname="39451b8ddf21" tests="3" failures="0" errors="0" skipped="0" time="0.004913821">
+        <testcase classname="src/lib/annotationGeometry.test.ts" name="rectangleBounds &gt; draws the four-corner Cat annotation whose first two points share the top edge" time="0.002729282">
+        </testcase>
+        <testcase classname="src/lib/annotationGeometry.test.ts" name="rectangleBounds &gt; supports reversed opposite corners" time="0.000465974">
+        </testcase>
+        <testcase classname="src/lib/annotationGeometry.test.ts" name="rectangleBounds &gt; skips degenerate or invalid shapes" time="0.000242596">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/apiErrorMessage.test.ts" timestamp="2026-12-24T07:37:14.208Z" hostname="39451b8ddf21" tests="4" failures="0" errors="0" skipped="0" time="0.01014284">
+        <testcase classname="src/lib/apiErrorMessage.test.ts" name="apiErrorMessage &gt; uses a plain string detail as-is" time="0.003208215">
+        </testcase>
+        <testcase classname="src/lib/apiErrorMessage.test.ts" name="apiErrorMessage &gt; reads the msg of each FastAPI validation error and drops the pydantic prefix" time="0.000699256">
+        </testcase>
+        <testcase classname="src/lib/apiErrorMessage.test.ts" name="apiErrorMessage &gt; never renders [object Object]" time="0.000560276">
+        </testcase>
+        <testcase classname="src/lib/apiErrorMessage.test.ts" name="apiErrorMessage &gt; falls back for a non-ApiError" time="0.000380173">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/transitions.test.ts" timestamp="2026-12-24T07:37:14.210Z" hostname="39451b8ddf21" tests="8" failures="0" errors="0" skipped="0" time="0.014662979">
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; draft: can start, edit, delete, cancel — not pause/resume" time="0.006855024">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; running: can pause and cancel — not start/resume/edit/delete" time="0.001803172">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; paused: can resume and cancel — not pause again" time="0.001047854">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; terminal status completed: only delete is available" time="0.000914563">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; terminal status completed_partial: only delete is available" time="0.000418184">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; terminal status failed: only delete is available" time="0.000367917">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; terminal status cancelled: only delete is available" time="0.000464166">
+        </testcase>
+        <testcase classname="src/lib/transitions.test.ts" name="getJobActions &gt; cancelling: no actions offered — the backend only accepts the cancel event from active states, not from cancelling itself" time="0.000446468">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/credentials/NasConnectionCard.test.tsx" timestamp="2026-12-24T07:37:14.213Z" hostname="39451b8ddf21" tests="3" failures="0" errors="0" skipped="0" time="0.332958909">
+        <testcase classname="src/components/credentials/NasConnectionCard.test.tsx" name="NasConnectionCard &gt; invites the user to connect when no NAS is configured, linking to the NAS page" time="0.271830925">
+        </testcase>
+        <testcase classname="src/components/credentials/NasConnectionCard.test.tsx" name="NasConnectionCard &gt; summarises a password-protected NAS without any secret" time="0.037500463">
+        </testcase>
+        <testcase classname="src/components/credentials/NasConnectionCard.test.tsx" name="NasConnectionCard &gt; describes an open NAS that is only used as a source" time="0.019367705">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/jobs/SourcePicker.test.tsx" timestamp="2026-12-24T07:37:14.214Z" hostname="39451b8ddf21" tests="1" failures="0" errors="0" skipped="0" time="0.321738052">
+        <testcase classname="src/components/jobs/SourcePicker.test.tsx" name="SourcePicker &gt; lists the public sources but never the NAS share" time="0.316449801">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/jobs/jobCreateSchema.test.ts" timestamp="2026-12-24T07:37:14.216Z" hostname="39451b8ddf21" tests="28" failures="0" errors="0" skipped="0" time="0.023468505">
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; rejects an empty query" time="0.009600077">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; requires target count or deadline when neither is enabled" time="0.001290269">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; accepts target count alone" time="0.000838229">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; accepts deadline alone" time="0.000580505">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; requires a target count value when the toggle is enabled" time="0.000491721">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; requires at least one source when auto-sources is off" time="0.000319419">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="jobCreateSchema validation &gt; rejects a non-numeric advanced numeric field" time="0.000502946">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; returns an empty object when nothing was touched" time="0.00149214">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; omits per-source keys the user never filled in, even if the source is active" time="0.00066131">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; includes only the roboflow fields that were actually set" time="0.00036066">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit kaggle slug rows, dropping incomplete ones" time="0.000448683">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; only sets min_resolution when both width and height are provided" time="0.000378956">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses roboflow explicit project override rows with a numeric version" time="0.000398505">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; ignores garbage numeric strings rather than sending NaN" time="0.000163293">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; sets dedup_cosine_threshold only when provided" time="0.00040953">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit coco category overrides, dropping blank rows" time="0.000264829">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit open images class overrides, dropping blank rows" time="0.000281188">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit pascal voc category overrides, dropping blank rows" time="0.000212725">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit visual genome object-name overrides, dropping blank rows" time="0.000171362">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit davis sequence overrides, dropping blank rows" time="0.000239485">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit sun rgbd category overrides, dropping blank rows" time="0.000204446">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit nuscenes category overrides, dropping blank rows" time="0.000159179">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildConfigPayload &gt; parses explicit kitti category overrides, dropping blank rows" time="0.000186324">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildJobCreatePayload &gt; omits sources entirely when Auto is selected, triggering backend auto-fan-out" time="0.000213827">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildJobCreatePayload &gt; sends the explicit source list when Auto is off" time="0.00013944">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildJobCreatePayload &gt; omits target_count when the toggle is off, even if a stale value lingers" time="0.000127472">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildJobCreatePayload &gt; converts the datetime-local deadline string to an ISO string" time="0.000252982">
+        </testcase>
+        <testcase classname="src/components/jobs/jobCreateSchema.test.ts" name="buildJobCreatePayload &gt; trims an empty name to undefined rather than sending an empty string" time="0.000137968">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/nas/NasConfigForm.test.tsx" timestamp="2026-12-24T07:37:14.220Z" hostname="39451b8ddf21" tests="6" failures="0" errors="0" skipped="0" time="0.836562623">
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; shows host, share and no credentials for an anonymous SMB share" time="0.338001879">
+        </testcase>
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; shows credentials, the domain and a keep-password hint when a password is saved" time="0.122950167">
+        </testcase>
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; hides host and port for a mounted path" time="0.0392314">
+        </testcase>
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; does not render dataset storage in nas config form" time="0.060346976">
+        </testcase>
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; offers TLS options for FTP only when TLS is on" time="0.170668163">
+        </testcase>
+        <testcase classname="src/components/nas/NasConfigForm.test.tsx" name="NasConfigForm &gt; blocks submit with a validation error when the host is missing" time="0.100892046">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/nas/NasTabs.test.tsx" timestamp="2026-12-24T07:37:14.221Z" hostname="39451b8ddf21" tests="2" failures="0" errors="0" skipped="0" time="0.162930168">
+        <testcase classname="src/components/nas/NasTabs.test.tsx" name="NasTestConnectionTab &gt; displays &quot;NAS connected&quot; in green when real-time test succeeds" time="0.114247252">
+        </testcase>
+        <testcase classname="src/components/nas/NasTabs.test.tsx" name="NasTestConnectionTab &gt; displays &quot;NAS disconnected&quot; in red when connection fails" time="0.043618423">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/nas/nasConfigSchema.test.ts" timestamp="2026-12-24T07:37:14.221Z" hostname="39451b8ddf21" tests="23" failures="0" errors="0" skipped="0" time="0.022368267">
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; accepts an anonymous SMB share" time="0.005963588">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires a host unless the protocol is local" time="0.002186566">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; rejects a pasted URL or path as the host, matching the server" time="0.001892234">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires an absolute path for a mounted folder, matching the server" time="0.000617594">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires a share for smb, nfs and local but not sftp/ftp/webdav" time="0.001441951">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; rejects anonymous SFTP" time="0.000405404">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires a username when using a password" time="0.000392199">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires a password only when none is saved" time="0.000523344">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; does not ask for credentials on nfs or local" time="0.00063497">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; requires a storage folder only when storing on the NAS" time="0.000463642">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; rejects parent-directory segments in either folder" time="0.000557504">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="nasConfigSchema validation &gt; validates the port range" time="0.000757912">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="defaultPortFor &gt; returns the protocol defaults" time="0.000351046">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="defaultPortFor &gt; picks the webdav port from TLS" time="0.000145884">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; trims strings and parses the port" time="0.000817928">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; sends a null port when blank" time="0.000127825">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; omits the password for anonymous access and clears credentials" time="0.000247052">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; sends username and password for password auth" time="0.00020744">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; omits a blank password so the stored one is kept" time="0.000150289">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; keeps the domain for smb only" time="0.000157858">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; forces anonymous and drops host for local, and ignores auth for nfs" time="0.00036037">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="buildNasConfigPayload &gt; applies TLS options only to ftp and webdav" time="0.000464428">
+        </testcase>
+        <testcase classname="src/components/nas/nasConfigSchema.test.ts" name="configToFormValues &gt; maps a saved config and never carries a password" time="0.000410292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/annotation/AssignmentDetailPage.test.tsx" timestamp="2026-12-24T07:37:14.224Z" hostname="39451b8ddf21" tests="4" failures="0" errors="0" skipped="0" time="0.26771126">
+        <testcase classname="src/pages/annotation/AssignmentDetailPage.test.tsx" name="assignment progress from backend history &gt; shows lifetime progress with no device-local or remaining item rows" time="0.174308846">
+        </testcase>
+        <testcase classname="src/pages/annotation/AssignmentDetailPage.test.tsx" name="assignment progress from backend history &gt; does not silently render failed item retrieval as zero progress" time="0.015329385">
+        </testcase>
+        <testcase classname="src/pages/annotation/AssignmentDetailPage.test.tsx" name="assignment progress from backend history &gt; surfaces incomplete history and contradictory assignment status" time="0.024716022">
+        </testcase>
+        <testcase classname="src/pages/annotation/AssignmentDetailPage.test.tsx" name="assignment progress from backend history &gt; keeps displayed progress and reports staleness when refocus refresh fails" time="0.048712483">
+        </testcase>
+    </testsuite>
+</testsuites>

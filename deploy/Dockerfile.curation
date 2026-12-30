@@ -1,0 +1,7 @@
+# Reuse the locally tested CUDA/dependency runtime; package the reviewed backend.
+ARG RUNTIME_BASE=unified_platform-api:latest
+FROM ${RUNTIME_BASE}
+ARG RELEASE_ID
+LABEL org.opencontainers.image.version=${RELEASE_ID}
+RUN uv pip install --python /app/.venv/bin/python "dvc-ssh==4.3.0" "sshfs==2026.12.0"
+COPY app /app/app

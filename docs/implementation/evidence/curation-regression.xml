@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="8" time="2.512" timestamp="2026-12-24T07:37:08.407158+00:00" hostname="48f61a38a0fa"><testcase classname="tests.test_xanylabeling_verification" name="test_validator_catches_all_failure_modes" time="0.089" /><testcase classname="tests.test_xanylabeling_verification" name="test_validate_batch_reports_partial_and_missing" time="0.004" /><testcase classname="tests.test_xanylabeling_verification" name="test_repair_nas_batch_fixes_extension_and_split_dirs_non_destructively" time="0.037" /><testcase classname="tests.test_xanylabeling_verification" name="test_e2e_10_object_detection_images" time="0.375" /><testcase classname="tests.test_xanylabeling_verification" name="test_e2e_10_segmentation_images" time="0.453" /><testcase classname="tests.test_xanylabeling_verification" name="test_e2e_10_other_supported_tasks_images" time="0.102"><failure message="ValueError: No accepted OCR annotations found for export. Please review and approve submitted OCR annotations first.">tests/test_xanylabeling_verification.py:585: in test_e2e_10_other_supported_tasks_images
+    exp_res = ExportEngine.build_export(
+app/project/export_engine.py:114: in build_export
+    validation_report = cls._export_paddleocr_recognition(
+app/project/export_engine.py:1024: in _export_paddleocr_recognition
+    raise ValueError(
+E   ValueError: No accepted OCR annotations found for export. Please review and approve submitted OCR annotations first.</failure></testcase><testcase classname="tests.test_xanylabeling_verification" name="test_curation_export_service_labelme_and_xanylabeling" time="0.023"><failure message="KeyError: &quot;There is no item named 'annotations/item 01.json' in the archive&quot;">tests/test_xanylabeling_verification.py:635: in test_curation_export_service_labelme_and_xanylabeling
+    lm_data = json.loads(zf.read("annotations/item 01.json").decode("utf-8"))
+/usr/local/lib/python3.13/zipfile/__init__.py:1646: in read
+    with self.open(name, "r", pwd) as fp:
+/usr/local/lib/python3.13/zipfile/__init__.py:1683: in open
+    zinfo = self.getinfo(name)
+/usr/local/lib/python3.13/zipfile/__init__.py:1611: in getinfo
+    raise KeyError(
+E   KeyError: "There is no item named 'annotations/item 01.json' in the archive"</failure></testcase><testcase classname="tests.test_xanylabeling_verification" name="test_sam3_mask_fineness_controls_polygon_detail" time="0.083"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-4/test_sam3_mask_fineness_contro0/datasets/ds_fine_5f38cc/images/8104ee76-5ba7-424b-a714-5f9dceba6d6b.json'">tests/test_xanylabeling_verification.py:754: in test_sam3_mask_fineness_controls_polygon_detail
+    pts_default = _run_with_fineness(None)
+tests/test_xanylabeling_verification.py:751: in _run_with_fineness
+    written = json.loads((local_ds_dir / ds.name / "images" / f"{asset_id}.json").read_text(encoding="utf-8"))
+/usr/local/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+/usr/local/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+/usr/local/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-4/test_sam3_mask_fineness_contro0/datasets/ds_fine_5f38cc/images/8104ee76-5ba7-424b-a714-5f9dceba6d6b.json'</failure></testcase></testsuite></testsuites>

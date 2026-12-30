@@ -1,0 +1,13 @@
+# Package code on the exact runtime already exercised locally; do not reinstall dependencies.
+ARG RUNTIME_BASE
+FROM ${RUNTIME_BASE}
+ARG RELEASE_ID
+LABEL org.opencontainers.image.version=${RELEASE_ID}
+WORKDIR /app
+RUN rm -rf /app/app /app/alembic /app/local-app
+COPY backend/app /app/app
+COPY backend/alembic /app/alembic
+COPY backend/alembic.ini /app/alembic.ini
+COPY desktop /app/local-app
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app
+CMD ["/app/.venv/bin/python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "18000"]

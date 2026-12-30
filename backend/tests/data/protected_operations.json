@@ -1,0 +1,887 @@
+[
+  [
+    "POST",
+    "/api/v1/auth/logout",
+    "POST /api/v1/auth/logout"
+  ],
+  [
+    "GET",
+    "/api/v1/auth/me",
+    "GET /api/v1/auth/me"
+  ],
+  [
+    "POST",
+    "/api/v1/auth/change-password",
+    "POST /api/v1/auth/change-password"
+  ],
+  [
+    "GET",
+    "/api/v1/users",
+    "GET /api/v1/users"
+  ],
+  [
+    "POST",
+    "/api/v1/users",
+    "POST /api/v1/users"
+  ],
+  [
+    "PATCH",
+    "/api/v1/users/1",
+    "PATCH /api/v1/users/{user_id}"
+  ],
+  [
+    "DELETE",
+    "/api/v1/users/1",
+    "DELETE /api/v1/users/{user_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/users/devices/list",
+    "GET /api/v1/users/devices/list"
+  ],
+  [
+    "POST",
+    "/api/v1/users/devices/enroll",
+    "POST /api/v1/users/devices/enroll"
+  ],
+  [
+    "POST",
+    "/api/v1/users/heartbeat",
+    "POST /api/v1/users/heartbeat"
+  ],
+  [
+    "DELETE",
+    "/api/v1/users/devices/1",
+    "DELETE /api/v1/users/devices/{device_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/users/desktop-client/download",
+    "GET /api/v1/users/desktop-client/download"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/dashboard/metrics",
+    "GET /api/v1/projects/dashboard/metrics"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/dashboard/assignment-overview",
+    "GET /api/v1/projects/dashboard/assignment-overview"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignment-overview",
+    "GET /api/v1/projects/{project_id}/assignment-overview"
+  ],
+  [
+    "POST",
+    "/api/v1/projects",
+    "POST /api/v1/projects"
+  ],
+  [
+    "GET",
+    "/api/v1/projects",
+    "GET /api/v1/projects"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001",
+    "GET /api/v1/projects/{project_id}"
+  ],
+  [
+    "PATCH",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001",
+    "PATCH /api/v1/projects/{project_id}"
+  ],
+  [
+    "DELETE",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001",
+    "DELETE /api/v1/projects/{project_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/statistics",
+    "GET /api/v1/projects/{project_id}/statistics"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/assets/eligibility",
+    "GET /api/v1/projects/{project_id}/assets/eligibility"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/batches",
+    "POST /api/v1/projects/{project_id}/batches"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/images",
+    "GET /api/v1/projects/{project_id}/images"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignments",
+    "POST /api/v1/projects/{project_id}/assignments"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs",
+    "POST /api/v1/projects/{project_id}/jobs"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs",
+    "GET /api/v1/projects/{project_id}/jobs"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/start",
+    "POST /api/v1/projects/{project_id}/jobs/{job_id}/start"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/pause",
+    "POST /api/v1/projects/{project_id}/jobs/{job_id}/pause"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/resume",
+    "POST /api/v1/projects/{project_id}/jobs/{job_id}/resume"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/jobs/00000000-0000-4000-8000-000000000001/cancel",
+    "POST /api/v1/projects/{project_id}/jobs/{job_id}/cancel"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/datasets",
+    "GET /api/v1/projects/{project_id}/datasets"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/assignments",
+    "GET /api/v1/projects/{project_id}/assignments"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/reviews",
+    "GET /api/v1/projects/{project_id}/reviews"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/reviews/1",
+    "POST /api/v1/projects/{project_id}/reviews/{item_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/predictions",
+    "GET /api/v1/projects/{project_id}/predictions"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews",
+    "GET /api/v1/projects/{project_id}/annotation-reviews"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/annotation-reviews/00000000-0000-4000-8000-000000000001/action",
+    "POST /api/v1/projects/{project_id}/annotation-reviews/{review_id}/action"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/versions",
+    "GET /api/v1/projects/{project_id}/versions"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/versions",
+    "POST /api/v1/projects/{project_id}/versions"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/export",
+    "POST /api/v1/projects/{project_id}/export"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/xanylabeling-export",
+    "GET /api/v1/projects/{project_id}/xanylabeling-export"
+  ],
+  [
+    "POST",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/xanylabeling/repair",
+    "POST /api/v1/projects/{project_id}/xanylabeling/repair"
+  ],
+  [
+    "GET",
+    "/api/v1/projects/00000000-0000-4000-8000-000000000001/versions/00000000-0000-4000-8000-000000000001/download",
+    "GET /api/v1/projects/{project_id}/versions/{version_id}/download"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs",
+    "POST /api/v1/curation/jobs"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/jobs",
+    "GET /api/v1/curation/jobs"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001",
+    "GET /api/v1/curation/jobs/{job_id}"
+  ],
+  [
+    "PATCH",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001",
+    "PATCH /api/v1/curation/jobs/{job_id}"
+  ],
+  [
+    "PATCH",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/storage",
+    "PATCH /api/v1/curation/jobs/{job_id}/storage"
+  ],
+  [
+    "DELETE",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001",
+    "DELETE /api/v1/curation/jobs/{job_id}"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/start",
+    "POST /api/v1/curation/jobs/{job_id}/start"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/pause",
+    "POST /api/v1/curation/jobs/{job_id}/pause"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/resume",
+    "POST /api/v1/curation/jobs/{job_id}/resume"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/cancel",
+    "POST /api/v1/curation/jobs/{job_id}/cancel"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/reopen",
+    "POST /api/v1/curation/jobs/{job_id}/reopen"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/progress",
+    "GET /api/v1/curation/jobs/{job_id}/progress"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/assets",
+    "GET /api/v1/curation/jobs/{job_id}/assets"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/assets/00000000-0000-4000-8000-000000000001",
+    "GET /api/v1/curation/assets/{asset_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/assets/00000000-0000-4000-8000-000000000001/file",
+    "GET /api/v1/curation/assets/{asset_id}/file"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/assets/00000000-0000-4000-8000-000000000001/thumbnail",
+    "GET /api/v1/curation/assets/{asset_id}/thumbnail"
+  ],
+  [
+    "DELETE",
+    "/api/v1/curation/assets/00000000-0000-4000-8000-000000000001",
+    "DELETE /api/v1/curation/assets/{asset_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/credentials",
+    "GET /api/v1/curation/credentials"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/credentials",
+    "POST /api/v1/curation/credentials"
+  ],
+  [
+    "PATCH",
+    "/api/v1/curation/credentials/00000000-0000-4000-8000-000000000001",
+    "PATCH /api/v1/curation/credentials/{credential_id}"
+  ],
+  [
+    "DELETE",
+    "/api/v1/curation/credentials/00000000-0000-4000-8000-000000000001",
+    "DELETE /api/v1/curation/credentials/{credential_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/sources",
+    "GET /api/v1/curation/sources"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/stats/overview",
+    "GET /api/v1/curation/stats/overview"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/jobs/00000000-0000-4000-8000-000000000001/export",
+    "POST /api/v1/curation/jobs/{job_id}/export"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/exports/00000000-0000-4000-8000-000000000001",
+    "GET /api/v1/curation/exports/{export_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/exports/00000000-0000-4000-8000-000000000001/download",
+    "GET /api/v1/curation/exports/{export_id}/download"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/nas/status",
+    "GET /api/v1/curation/nas/status"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/nas/config",
+    "GET /api/v1/curation/nas/config"
+  ],
+  [
+    "PUT",
+    "/api/v1/curation/nas/config",
+    "PUT /api/v1/curation/nas/config"
+  ],
+  [
+    "DELETE",
+    "/api/v1/curation/nas/config",
+    "DELETE /api/v1/curation/nas/config"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/nas/test",
+    "POST /api/v1/curation/nas/test"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/nas/transfer",
+    "POST /api/v1/curation/nas/transfer"
+  ],
+  [
+    "GET",
+    "/api/v1/curation/nas/folders",
+    "GET /api/v1/curation/nas/folders"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/nas/verify-folder",
+    "POST /api/v1/curation/nas/verify-folder"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/nas/create-folder",
+    "POST /api/v1/curation/nas/create-folder"
+  ],
+  [
+    "POST",
+    "/api/v1/curation/nas/test-access",
+    "POST /api/v1/curation/nas/test-access"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments",
+    "GET /api/v1/annotation/assignments"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments",
+    "POST /api/v1/annotation/assignments"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1",
+    "GET /api/v1/annotation/assignments/{assignment_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1/items",
+    "GET /api/v1/annotation/assignments/{assignment_id}/items"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1/manifest",
+    "GET /api/v1/annotation/assignments/{assignment_id}/manifest"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/pause",
+    "POST /api/v1/annotation/assignments/{assignment_id}/pause"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/resume",
+    "POST /api/v1/annotation/assignments/{assignment_id}/resume"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/cancel",
+    "POST /api/v1/annotation/assignments/{assignment_id}/cancel"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/submit-completion",
+    "POST /api/v1/annotation/assignments/{assignment_id}/submit-completion"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/approve-completion",
+    "POST /api/v1/annotation/assignments/{assignment_id}/approve-completion"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/assignments/1/deny-completion",
+    "POST /api/v1/annotation/assignments/{assignment_id}/deny-completion"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1/images/1",
+    "GET /api/v1/annotation/assignments/{assignment_id}/images/{file_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1/items/1/annotation",
+    "GET /api/v1/annotation/assignments/{assignment_id}/items/{item_id}/annotation"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/assignments/1/bundle",
+    "GET /api/v1/annotation/assignments/{assignment_id}/bundle"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/overview",
+    "GET /api/v1/annotation/datasets/overview"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets",
+    "GET /api/v1/annotation/datasets"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/datasets",
+    "POST /api/v1/annotation/datasets"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/1",
+    "GET /api/v1/annotation/datasets/{dataset_id}"
+  ],
+  [
+    "DELETE",
+    "/api/v1/annotation/datasets/1",
+    "DELETE /api/v1/annotation/datasets/{dataset_id}"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/datasets/1/scan",
+    "POST /api/v1/annotation/datasets/{dataset_id}/scan"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/1/directories",
+    "GET /api/v1/annotation/datasets/{dataset_id}/directories"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/1/files",
+    "GET /api/v1/annotation/datasets/{dataset_id}/files"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/1/files/1/file",
+    "GET /api/v1/annotation/datasets/{dataset_id}/files/{file_id}/file"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/datasets/1/eligible-count",
+    "GET /api/v1/annotation/datasets/{dataset_id}/eligible-count"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/datasets/1/consolidate",
+    "POST /api/v1/annotation/datasets/{dataset_id}/consolidate"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions",
+    "POST /api/v1/annotation/submissions"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/bulk",
+    "POST /api/v1/annotation/submissions/bulk"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/background",
+    "POST /api/v1/annotation/submissions/background"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/background/bulk",
+    "POST /api/v1/annotation/submissions/background/bulk"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/submissions/reviews",
+    "GET /api/v1/annotation/submissions/reviews"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/reviews/1/approve-background",
+    "POST /api/v1/annotation/submissions/reviews/{item_id}/approve-background"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/submissions/review-summary",
+    "GET /api/v1/annotation/submissions/review-summary"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/reviews/1/decide",
+    "POST /api/v1/annotation/submissions/reviews/{item_id}/decide"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/submissions/assignments/1/dispatch-rejected",
+    "POST /api/v1/annotation/submissions/assignments/{assignment_id}/dispatch-rejected"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/nas/browse",
+    "GET /api/v1/annotation/nas/browse"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/nas/directory-summary",
+    "GET /api/v1/annotation/nas/directory-summary"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/nas/test",
+    "POST /api/v1/annotation/nas/test"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation/jobs",
+    "GET /api/v1/annotation/jobs"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation/jobs/1/retry",
+    "POST /api/v1/annotation/jobs/{job_id}/retry"
+  ],
+  [
+    "POST",
+    "/api/v1/handoff/jobs/00000000-0000-4000-8000-000000000001/send-to-annotation",
+    "POST /api/v1/handoff/jobs/{job_id}/send-to-annotation"
+  ],
+  [
+    "GET",
+    "/api/v1/handoff/jobs/00000000-0000-4000-8000-000000000001/status",
+    "GET /api/v1/handoff/jobs/{job_id}/status"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments",
+    "GET /api/v1/assignments"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments",
+    "POST /api/v1/assignments"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1",
+    "GET /api/v1/assignments/{assignment_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1/items",
+    "GET /api/v1/assignments/{assignment_id}/items"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1/manifest",
+    "GET /api/v1/assignments/{assignment_id}/manifest"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/pause",
+    "POST /api/v1/assignments/{assignment_id}/pause"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/resume",
+    "POST /api/v1/assignments/{assignment_id}/resume"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/cancel",
+    "POST /api/v1/assignments/{assignment_id}/cancel"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/submit-completion",
+    "POST /api/v1/assignments/{assignment_id}/submit-completion"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/approve-completion",
+    "POST /api/v1/assignments/{assignment_id}/approve-completion"
+  ],
+  [
+    "POST",
+    "/api/v1/assignments/1/deny-completion",
+    "POST /api/v1/assignments/{assignment_id}/deny-completion"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1/images/1",
+    "GET /api/v1/assignments/{assignment_id}/images/{file_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1/items/1/annotation",
+    "GET /api/v1/assignments/{assignment_id}/items/{item_id}/annotation"
+  ],
+  [
+    "GET",
+    "/api/v1/assignments/1/bundle",
+    "GET /api/v1/assignments/{assignment_id}/bundle"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/overview",
+    "GET /api/v1/datasets/overview"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets",
+    "GET /api/v1/datasets"
+  ],
+  [
+    "POST",
+    "/api/v1/datasets",
+    "POST /api/v1/datasets"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/1",
+    "GET /api/v1/datasets/{dataset_id}"
+  ],
+  [
+    "DELETE",
+    "/api/v1/datasets/1",
+    "DELETE /api/v1/datasets/{dataset_id}"
+  ],
+  [
+    "POST",
+    "/api/v1/datasets/1/scan",
+    "POST /api/v1/datasets/{dataset_id}/scan"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/1/directories",
+    "GET /api/v1/datasets/{dataset_id}/directories"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/1/files",
+    "GET /api/v1/datasets/{dataset_id}/files"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/1/files/1/file",
+    "GET /api/v1/datasets/{dataset_id}/files/{file_id}/file"
+  ],
+  [
+    "GET",
+    "/api/v1/datasets/1/eligible-count",
+    "GET /api/v1/datasets/{dataset_id}/eligible-count"
+  ],
+  [
+    "POST",
+    "/api/v1/datasets/1/consolidate",
+    "POST /api/v1/datasets/{dataset_id}/consolidate"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions",
+    "POST /api/v1/submissions"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/bulk",
+    "POST /api/v1/submissions/bulk"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/background",
+    "POST /api/v1/submissions/background"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/background/bulk",
+    "POST /api/v1/submissions/background/bulk"
+  ],
+  [
+    "GET",
+    "/api/v1/submissions/reviews",
+    "GET /api/v1/submissions/reviews"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/reviews/1/approve-background",
+    "POST /api/v1/submissions/reviews/{item_id}/approve-background"
+  ],
+  [
+    "GET",
+    "/api/v1/submissions/review-summary",
+    "GET /api/v1/submissions/review-summary"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/reviews/1/decide",
+    "POST /api/v1/submissions/reviews/{item_id}/decide"
+  ],
+  [
+    "POST",
+    "/api/v1/submissions/assignments/1/dispatch-rejected",
+    "POST /api/v1/submissions/assignments/{assignment_id}/dispatch-rejected"
+  ],
+  [
+    "GET",
+    "/api/v1/nas/browse",
+    "GET /api/v1/nas/browse"
+  ],
+  [
+    "GET",
+    "/api/v1/nas/directory-summary",
+    "GET /api/v1/nas/directory-summary"
+  ],
+  [
+    "POST",
+    "/api/v1/nas/test",
+    "POST /api/v1/nas/test"
+  ],
+  [
+    "GET",
+    "/api/v1/jobs",
+    "GET /api/v1/jobs"
+  ],
+  [
+    "POST",
+    "/api/v1/jobs/1/retry",
+    "POST /api/v1/jobs/{job_id}/retry"
+  ],
+  [
+    "POST",
+    "/api/v1/heartbeat",
+    "POST /api/v1/heartbeat"
+  ],
+  [
+    "POST",
+    "/api/v1/devices/enroll",
+    "POST /api/v1/devices/enroll"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/overview",
+    "GET /api/v1/reports/overview"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/download",
+    "GET /api/v1/reports/download"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/history",
+    "GET /api/v1/reports/history"
+  ],
+  [
+    "POST",
+    "/api/v1/reports/generate",
+    "POST /api/v1/reports/generate"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/history/1",
+    "GET /api/v1/reports/history/{day}"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/history/1/download",
+    "GET /api/v1/reports/history/{day}/download"
+  ],
+  [
+    "GET",
+    "/api/v1/reports/filters",
+    "GET /api/v1/reports/filters"
+  ],
+  [
+    "POST",
+    "/api/v1/annotation-activity/sync",
+    "POST /api/v1/annotation-activity/sync"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation-activity",
+    "GET /api/v1/annotation-activity"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation-activity/images/1",
+    "GET /api/v1/annotation-activity/images/{image_id}"
+  ],
+  [
+    "GET",
+    "/api/v1/annotation-activity/summary",
+    "GET /api/v1/annotation-activity/summary"
+  ],
+  [
+    "POST",
+    "/api/v1/ocr/projects/00000000-0000-4000-8000-000000000001/process",
+    "POST /api/v1/ocr/projects/{project_id}/process"
+  ],
+  [
+    "GET",
+    "/api/v1/ocr/assignments/1/items",
+    "GET /api/v1/ocr/assignments/{assignment_id}/items"
+  ],
+  [
+    "GET",
+    "/api/v1/ocr/items/00000000-0000-4000-8000-000000000001/crop",
+    "GET /api/v1/ocr/items/{ocr_id}/crop"
+  ],
+  [
+    "POST",
+    "/api/v1/ocr/assignments/1/items/1/submit",
+    "POST /api/v1/ocr/assignments/{assignment_id}/items/{file_id}/submit"
+  ]
+]
